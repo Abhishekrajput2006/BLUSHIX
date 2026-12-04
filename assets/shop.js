@@ -103,6 +103,14 @@
     if (p.variants.length > 1) { location.href = "product.html#" + p.id; return; }
     Cart.add(p.id, p.variants[0].id, 1); toast(p.name + " added to cart", { href: "cart.html", text: "View cart" });
   });
+  // Home-page combo "Buy Now" buttons add the selected combo and go straight to checkout.
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-buy]"); if (!b) return;
+    const p = prod(b.dataset.buy);
+    if (!p) return;
+    Cart.add(p.id, p.variants[0].id, 1);
+    location.href = "checkout.html";
+  });
 
   /* ---------- summary html ---------- */
   function summary(t, opts = {}) {
@@ -157,12 +165,13 @@
       (p.variants.length > 1 ? '<div class="opt"><span class="opt-l">Pack size</span><div class="pills" id="pvars"></div></div>' : '<div class="opt"><span class="opt-l">Pack</span><div class="pills"><span class="pill on">' + esc(p.variants[0].label) + "</span></div></div>") +
       '<div class="opt"><span class="opt-l">Quantity</span><div class="qty" id="pqty"><button type="button" data-d="-1" aria-label="Decrease">&minus;</button><output id="qv">1</output><button type="button" data-d="1" aria-label="Increase">+</button></div></div>' +
       '<div class="pd-cta"><button class="btn btn-primary" id="padd" type="button">Add to cart</button><button class="btn btn-gold" id="pbuy" type="button">Buy now</button></div>' +
-      '<ul class="assure"><li>FSSAI registered</li><li>Made by Singhal Traders</li><li>Cash on delivery available</li><li>' + esc(C.deliveryText) + "</li></ul>" +
+      '<ul class="assure"><li>FSSAI registered</li><li>Made by Singhal Enterprises</li><li>Secure UPI payment</li><li>' + esc(C.deliveryText) + "</li></ul>" +
+      '<div class="pd-contact"><h3>Need help with this product?</h3><p>Call, email or WhatsApp us for orders and bulk pricing.</p><ul><li><a href="login.html" data-tel><small>Phone</small><span data-c="phone">Login to view</span></a></li><li><a href="login.html" data-mail><small>Email</small><span data-c="email">Login to view</span></a></li><li><a class="btn btn-wa" href="login.html" data-wa="Hello%20BLUSHIX%2C%20I%20want%20to%20know%20more%20about%20' + encodeURIComponent(p.name) + '.">WhatsApp us</a></li></ul><p class="pd-lock" data-lock>Login to view our phone number and email.</p></div>' +
       '<ul class="chips pd-chips">' + p.benefits.map(b => "<span>" + esc(b) + "</span>").join("") + "</ul></div></div>" +
       '<div class="tabs2" role="tablist"><button class="t2 on" data-t="t-desc" role="tab" type="button">Description</button><button class="t2" data-t="t-use" role="tab" type="button">How to use</button><button class="t2" data-t="t-det" role="tab" type="button">Details</button><button class="t2" id="reviews-tab" data-t="t-rev" role="tab" type="button">Reviews (<span id="rcount">' + st.n + "</span>)</button></div>" +
       '<div class="tp on" id="t-desc"><p>' + esc(p.desc) + "</p></div>" +
       '<div class="tp" id="t-use"><ol class="uselist">' + p.use.map(u => "<li>" + esc(u) + "</li>").join("") + "</ol></div>" +
-      '<div class="tp" id="t-det"><dl class="det"><div><dt>Brand</dt><dd>BLUSHIX</dd></div><div><dt>Category</dt><dd>' + esc(cat(p.cat).name) + "</dd></div><div><dt>Ingredients</dt><dd>" + esc(p.ingredients) + "</dd></div><div><dt>Packs available</dt><dd>" + p.variants.map(v => esc(v.label)).join(", ") + "</dd></div><div><dt>Manufactured and packed by</dt><dd>Singhal Traders, FSSAI registered</dd></div></dl></div>" +
+      '<div class="tp" id="t-det"><dl class="det"><div><dt>Brand</dt><dd>BLUSHIX</dd></div><div><dt>Category</dt><dd>' + esc(cat(p.cat).name) + "</dd></div><div><dt>Ingredients</dt><dd>" + esc(p.ingredients) + "</dd></div><div><dt>Packs available</dt><dd>" + p.variants.map(v => esc(v.label)).join(", ") + "</dd></div><div><dt>Manufactured and packed by</dt><dd>Singhal Enterprises, FSSAI registered</dd></div></dl></div>" +
       '<div class="tp" id="t-rev"><div id="revbox"></div></div>' +
       '<section class="rel"><h2>You may also like</h2><div class="pgrid" id="rel"></div></section>';
 
@@ -187,6 +196,8 @@
     $("#padd").addEventListener("click", () => { Cart.add(p.id, v().id, qty); toast(qty + " x " + p.name + " added to cart", { href: "cart.html", text: "View cart" }); });
     $("#pbuy").addEventListener("click", () => { Cart.add(p.id, v().id, qty); location.href = "checkout.html"; });
     paint();
+    if (window.BLX_REFRESH) window.BLX_REFRESH();
+    if (window.BLX_UNLOCKED) { const lk = $("[data-lock]"); if (lk) lk.hidden = true; }
 
     /* reviews */
     function paintRev() {
@@ -233,7 +244,7 @@
         '<a class="lnk back" href="shop.html">&larr; Continue shopping</a></div>' +
         '<aside class="sum"><h2>Order summary</h2>' + summary(t) +
         '<form class="coupon" id="cf"><label for="cc">Coupon code</label><div><input id="cc" placeholder="Enter code" value="' + esc(t.code) + '" autocapitalize="characters"><button class="btn btn-ghost" type="submit">' + (t.code ? "Update" : "Apply") + '</button></div><p class="err" id="ce" hidden></p></form>' +
-        '<a class="btn btn-primary full" href="checkout.html">Proceed to checkout</a><p class="sec-note">Secure checkout. Cash on delivery available.</p></aside></div>';
+        '<a class="btn btn-primary full" href="checkout.html">Proceed to checkout</a><p class="sec-note">Secure checkout. Pay easily with UPI.</p></aside></div>';
     }
     root.addEventListener("click", e => {
       const q = e.target.closest(".qty button");
@@ -298,65 +309,45 @@
     const root = $("#pay"), ad = store.get("blushix_checkout", null);
     if (!Cart.count()) { root.innerHTML = '<div class="empty"><h2>Your cart is empty</h2><p>Add products before paying.</p><a class="btn btn-primary" href="shop.html">Browse products</a></div>'; return; }
     if (!ad) { location.replace("checkout.html"); return; }
-    let method = "upi";
-    const M = [
-      ["upi", "UPI", "Google Pay, PhonePe, Paytm or any UPI app"],
-      ["card", "Credit or debit card", "Visa, Mastercard, RuPay"],
-      ["netbanking", "Net banking", "All major Indian banks"],
-      ["cod", "Cash on delivery", "Pay when your order arrives"]
-    ];
-    root.innerHTML = (C.demoPayments ? '<div class="demo-note"><b>Demo payment mode.</b> No real money is charged and card details are not saved or sent anywhere. A live payment gateway can be connected later.</div>' : "") +
-      '<div class="two"><form id="pf" novalidate><h2>Choose payment method</h2><div class="pm" role="radiogroup">' +
-      M.map(m => '<label class="pm-opt"><input type="radio" name="pm" value="' + m[0] + '"' + (m[0] === method ? " checked" : "") + "><span><b>" + m[1] + "</b><small>" + m[2] + "</small></span></label>").join("") + "</div>" +
-      '<div class="pm-box" data-m="upi"><div class="fld"><label for="upi">UPI ID</label><input id="upi" placeholder="yourname@upi" autocomplete="off" autocapitalize="off"><p class="err" data-e="upi" hidden></p></div></div>' +
-      '<div class="pm-box" data-m="card" hidden><div class="fgrid2"><div class="fld full"><label for="cn">Card number</label><input id="cn" inputmode="numeric" autocomplete="cc-number" placeholder="1234 5678 9012 3456" maxlength="23"><p class="err" data-e="cn" hidden></p></div>' +
-      '<div class="fld full"><label for="cname">Name on card</label><input id="cname" autocomplete="cc-name"><p class="err" data-e="cname" hidden></p></div>' +
-      '<div class="fld"><label for="cexp">Expiry (MM/YY)</label><input id="cexp" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/YY" maxlength="5"><p class="err" data-e="cexp" hidden></p></div>' +
-      '<div class="fld"><label for="ccv">CVV</label><input id="ccv" inputmode="numeric" autocomplete="cc-csc" maxlength="4" type="password"><p class="err" data-e="ccv" hidden></p></div></div></div>' +
-      '<div class="pm-box" data-m="netbanking" hidden><div class="fld"><label for="bank">Select your bank</label><select id="bank"><option value="">Choose bank</option>' + BANKS.map(b => "<option>" + b + "</option>").join("") + '</select><p class="err" data-e="bank" hidden></p></div></div>' +
-      '<div class="pm-box" data-m="cod" hidden><p class="muted">Keep the exact amount ready. You will pay the delivery person when the order arrives.</p></div>' +
+    const orderId = "BLX" + new Date().toISOString().slice(2, 10).replace(/-/g, "") + Math.floor(1000 + Math.random() * 9000);
+    root.innerHTML =
+      '<div class="two"><form id="pf" novalidate><h2>Payment method</h2><div class="pm" role="radiogroup">' +
+      '<label class="pm-opt on"><input type="radio" name="pm" value="upi" checked><span><b>UPI</b><small>Scan the QR with Google Pay, PhonePe, Paytm or any UPI app</small></span></label></div>' +
       '<button class="btn btn-primary full" id="paybtn" type="submit"></button><a class="lnk back" href="checkout.html">&larr; Back to delivery details</a></form>' +
       '<aside class="sum"><h2>Order summary</h2><div id="psum"></div><div class="ship-to"><h4>Delivering to</h4><p>' + esc(ad.name) + "<br>" + esc(ad.address) + "<br>" + esc(ad.city) + ", " + esc(ad.state) + " - " + esc(ad.pin) + "<br>" + esc(ad.phone) + '</p><a class="lnk" href="checkout.html">Change</a></div></aside></div>';
+    const t = Cart.totals("upi");
+    $("#psum").innerHTML = summary(t);
+    $("#paybtn").textContent = "Pay " + inr(t.total) + " with UPI";
 
-    function paint() {
-      const t = Cart.totals(method);
-      $("#psum").innerHTML = summary(t);
-      $("#paybtn").textContent = method === "cod" ? "Place order (" + inr(t.total) + ")" : "Pay " + inr(t.total);
-      $$(".pm-box").forEach(b => b.hidden = b.dataset.m !== method);
-      $$(".pm-opt").forEach(l => l.classList.toggle("on", l.querySelector("input").checked));
+    function openQR() {
+      const amt = t.total.toFixed(2);
+      const link = "upi://pay?pa=" + encodeURIComponent(C.upiId) + "&pn=" + encodeURIComponent(C.upiName) + "&am=" + amt + "&cu=INR&tn=" + encodeURIComponent("Order " + orderId);
+      const m = document.createElement("div"); m.className = "qrm"; m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true");
+      m.innerHTML = '<div class="qrm-box"><button class="qrm-x" type="button" aria-label="Close">&times;</button>' +
+        '<h3>Scan &amp; pay ' + inr(t.total) + '</h3><p class="qrm-sub">Open any UPI app, scan this QR and pay exactly <b>' + inr(t.total) + '</b>.</p>' +
+        '<img class="qrm-img" src="assets/upi-qr.png" alt="UPI QR code to pay Singhal Enterprises">' +
+        '<div class="qrm-id"><span>UPI ID: <b id="qid">' + esc(C.upiId) + '</b></span><button type="button" class="lnk" id="qcopy">Copy</button></div>' +
+        '<a class="btn btn-ghost qrm-app" href="' + link + '">Open UPI app (on mobile)</a>' +
+        '<div class="fld"><label for="utr">After paying, enter the UTR / Transaction ID (12 digits)</label><input id="utr" inputmode="numeric" maxlength="12" placeholder="e.g. 412345678901" autocomplete="off"><p class="err" id="utre" hidden></p></div>' +
+        '<button class="btn btn-primary full" id="qdone" type="button">I have paid, confirm order</button>' +
+        '<p class="qrm-note">Your order is confirmed once we verify the payment in our bank account.</p></div>';
+      document.body.appendChild(m); document.body.style.overflow = "hidden";
+      const close = () => { m.remove(); document.body.style.overflow = ""; };
+      m.addEventListener("click", e => { if (e.target === m || e.target.closest(".qrm-x")) close(); });
+      $("#qcopy", m).addEventListener("click", () => { try { navigator.clipboard.writeText(C.upiId); toast("UPI ID copied"); } catch (e) {} });
+      $("#qdone", m).addEventListener("click", () => {
+        const u = $("#utr", m).value.trim(), er = $("#utre", m);
+        if (!/^\d{12}$/.test(u)) { er.hidden = false; er.textContent = "Enter the 12 digit UTR / Transaction ID shown in your UPI app after payment."; $("#utr", m).focus(); return; }
+        close();
+        const ov = document.createElement("div"); ov.className = "proc"; ov.innerHTML = '<div><i class="spin"></i><b>Confirming your order</b><small>Please do not close or refresh this page</small></div>'; document.body.appendChild(ov);
+        setTimeout(() => {
+          const order = { id: orderId, at: new Date().toISOString(), method: "upi", utr: u, status: "Payment submitted - verifying", address: ad, totals: { sub: t.sub, disc: t.disc, code: t.code, ship: t.ship, cod: 0, total: t.total }, items: t.lines.map(l => ({ name: l.p.name, variant: l.v.label, qty: l.qty, price: l.v.price, img: l.p.img })) };
+          const all = store.get("blushix_orders", []); all.push(order); store.set("blushix_orders", all); store.set("blushix_last_order", order);
+          Cart.clear(); location.href = "success.html";
+        }, 1200);
+      });
     }
-    root.addEventListener("change", e => { if (e.target.name === "pm") { method = e.target.value; paint(); } });
-    $("#cn").addEventListener("input", e => { const v = e.target.value.replace(/\D/g, "").slice(0, 19); e.target.value = v.replace(/(.{4})/g, "$1 ").trim(); });
-    $("#cexp").addEventListener("input", e => { let v = e.target.value.replace(/\D/g, "").slice(0, 4); if (v.length > 2) v = v.slice(0, 2) + "/" + v.slice(2); e.target.value = v; });
-    const val = {
-      upi: () => /^[\w.\-]{2,}@[a-zA-Z]{2,}$/.test($("#upi").value.trim()) || { upi: "Enter a valid UPI ID, like name@upi" },
-      card: () => {
-        const e = {}, n = $("#cn").value.replace(/\s/g, ""), x = $("#cexp").value, m = /^(\d\d)\/(\d\d)$/.exec(x), c = $("#ccv").value;
-        if (!/^\d{13,19}$/.test(n) || !luhn(n)) e.cn = "Enter a valid card number";
-        if ($("#cname").value.trim().length < 2) e.cname = "Enter the name on the card";
-        const now = new Date(), yy = now.getFullYear() % 100, mm = now.getMonth() + 1;
-        if (!m || +m[1] < 1 || +m[1] > 12 || +m[2] < yy || (+m[2] === yy && +m[1] < mm)) e.cexp = "Enter a valid expiry date";
-        if (!/^\d{3,4}$/.test(c)) e.ccv = "Enter the 3 or 4 digit CVV";
-        return Object.keys(e).length ? e : true;
-      },
-      netbanking: () => !!$("#bank").value || { bank: "Select your bank" },
-      cod: () => true
-    };
-    $("#pf").addEventListener("submit", e => {
-      e.preventDefault();
-      $$("[data-e]").forEach(x => x.hidden = true);
-      const r = val[method]();
-      if (r !== true) { Object.entries(r).forEach(([k, m]) => { const el = $('[data-e="' + k + '"]'); el.hidden = false; el.textContent = m; }); const f = $('[data-e]:not([hidden])'); if (f) f.previousElementSibling.focus(); return; }
-      const t = Cart.totals(method);
-      const ov = document.createElement("div"); ov.className = "proc"; ov.innerHTML = '<div><i class="spin"></i><b>' + (method === "cod" ? "Placing your order" : "Processing payment") + "</b><small>Please do not close or refresh this page</small></div>"; document.body.appendChild(ov);
-      setTimeout(() => {
-        const id = "BLX" + new Date().toISOString().slice(2, 10).replace(/-/g, "") + Math.floor(1000 + Math.random() * 9000);
-        const order = { id, at: new Date().toISOString(), method, status: method === "cod" ? "Pay on delivery" : "Paid", address: ad, totals: { sub: t.sub, disc: t.disc, code: t.code, ship: t.ship, cod: t.cod, total: t.total }, items: t.lines.map(l => ({ name: l.p.name, variant: l.v.label, qty: l.qty, price: l.v.price, img: l.p.img })) };
-        const all = store.get("blushix_orders", []); all.push(order); store.set("blushix_orders", all); store.set("blushix_last_order", order);
-        Cart.clear(); location.href = "success.html";
-      }, 1900);
-    });
-    paint();
+    $("#pf").addEventListener("submit", e => { e.preventDefault(); openQR(); });
   }
 
   /* =========================================================
@@ -365,12 +356,12 @@
   function initSuccess() {
     const root = $("#ok"), o = store.get("blushix_last_order", null);
     if (!o) { root.innerHTML = '<div class="empty"><h2>No recent order found</h2><p>Your order details will appear here after checkout.</p><a class="btn btn-primary" href="shop.html">Go to shop</a></div>'; return; }
-    const pmName = { upi: "UPI", card: "Card", netbanking: "Net banking", cod: "Cash on delivery" }[o.method];
+    const pmName = "UPI";
     const lines = o.items.map(i => "- " + i.name + " (" + i.variant + ") x " + i.qty + " = " + inr(i.price * i.qty)).join("\n");
-    const msg = "Hello BLUSHIX, I placed order " + o.id + ".\n" + lines + "\nTotal: " + inr(o.totals.total) + " (" + pmName + ")\nName: " + o.address.name + "\nPhone: " + o.address.phone + "\nAddress: " + o.address.address + ", " + o.address.city + ", " + o.address.state + " - " + o.address.pin;
+    const msg = "Hello BLUSHIX, I placed order " + o.id + ".\n" + lines + "\nTotal: " + inr(o.totals.total) + " (" + pmName + (o.utr ? ", UTR " + o.utr : "") + ")\nName: " + o.address.name + "\nPhone: " + o.address.phone + "\nAddress: " + o.address.address + ", " + o.address.city + ", " + o.address.state + " - " + o.address.pin;
     root.innerHTML = '<div class="done"><div class="tick"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="m14 27 8 8 16-17"/></svg></div><h1>Order placed</h1><p class="lead">Thank you, ' + esc(o.address.name.split(" ")[0]) + ". Your order <b>" + esc(o.id) + "</b> is confirmed.</p></div>" +
       '<div class="two"><div class="sum"><h2>Order details</h2>' + summary({ lines: o.items.map(i => ({ p: { name: i.name, img: i.img }, v: { label: i.variant }, qty: i.qty, total: i.price * i.qty })), sub: o.totals.sub, disc: o.totals.disc, code: o.totals.code, ship: o.totals.ship, cod: o.totals.cod, total: o.totals.total, offerSave: 0 }) + "</div>" +
-      '<div class="sum"><h2>Delivery</h2><p>' + esc(o.address.name) + "<br>" + esc(o.address.address) + "<br>" + esc(o.address.city) + ", " + esc(o.address.state) + " - " + esc(o.address.pin) + "<br>" + esc(o.address.phone) + '</p><dl class="sum-tot"><div><dt>Payment</dt><dd>' + pmName + "</dd></div><div><dt>Status</dt><dd>" + esc(o.status) + "</dd></div></dl><p class=\"muted\">" + esc(C.deliveryText) + '.</p><a class="btn btn-wa full" target="_blank" rel="noreferrer" href="https://wa.me/' + C.whatsapp + "?text=" + encodeURIComponent(msg) + '">Send order details on WhatsApp</a><a class="btn btn-ghost full" href="shop.html">Continue shopping</a></div></div>';
+      '<div class="sum"><h2>Delivery</h2><p>' + esc(o.address.name) + "<br>" + esc(o.address.address) + "<br>" + esc(o.address.city) + ", " + esc(o.address.state) + " - " + esc(o.address.pin) + "<br>" + esc(o.address.phone) + '</p><dl class="sum-tot"><div><dt>Payment</dt><dd>' + pmName + "</dd></div><div><dt>Status</dt><dd>" + esc(o.status) + "</dd></div></dl><p class=\"muted\">" + esc(C.deliveryText) + '.</p><a class="btn btn-wa full" target="_blank" rel="noreferrer" href="' + (window.BLX_WA ? window.BLX_WA(encodeURIComponent(msg)) : "#") + '">Send order details on WhatsApp</a><a class="btn btn-ghost full" href="shop.html">Continue shopping</a></div></div>';
   }
 
   ({ shop: initShop, product: initProduct, cart: initCart, checkout: initCheckout, payment: initPayment, success: initSuccess }[page] || function () {})();

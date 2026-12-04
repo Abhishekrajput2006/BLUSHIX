@@ -2,13 +2,14 @@
 window.BLUSHIX = {
   config: {
     storeName: "BLUSHIX",
-    whatsapp: "917906630181",
     freeShipAbove: 499,
     shippingFee: 49,
     codFee: 0,
+    upiId: "khushi9457@ybl",
+    upiName: "Singhal Enterprises",
     deliveryText: "Usually delivered in 4-7 business days",
-    /* true = payment step is a demo and no money moves. Set false only after a real gateway is connected. */
-    demoPayments: true,
+    /* Payments are manual UPI (QR). Keep false. */
+    demoPayments: false,
     coupons: {
       BLUSH10: { type: "percent", value: 10, label: "10% off" }
     }
@@ -115,6 +116,26 @@ window.BLUSHIX = {
       use: ["Mix any powder with Gulabjal, rose water or plain water into a paste.", "Use skin powders as a face pack and hair powders on scalp and hair.", "Do a small patch test first."],
       ingredients: "Pink Multani powder, Neem leaves powder, Amla powder, Reetha powder, Shikakai powder and Gulabjal (rose water).",
       variants: [{ id: "250g", label: "250g kit", price: 999, mrp: 1494 }]
+    },
+    {
+      id: "combo-multani", name: "Natural Skin Care Combo (Rose Multani Mitti + Multani Mitti)", cat: "combo", img: "combo-multani-pair.jpg",
+      badge: "Save Rs 70",
+      tagline: "Rose Multani Mitti and Multani Mitti together at a special price.",
+      desc: "Buy 2 and save more. Get Rose Multani Mitti Powder and Multani Mitti Powder together for Rs 248. Original combined MRP Rs 318, you save Rs 70.",
+      benefits: ["2 products in one combo", "Skin care", "Save Rs 70"],
+      use: ["Mix a spoonful of powder with rose water, plain water or curd into a smooth paste.", "Apply evenly, leave for a few minutes, then rinse with water.", "Do a small patch test first, as with any new product."],
+      ingredients: "Rose Multani Mitti (pink clay with rose) and Multani Mitti (fuller's earth).",
+      variants: [{ id: "combo", label: "Combo of 2", price: 248, mrp: 318 }]
+    },
+    {
+      id: "combo-neem-amla", name: "Herbal Skin & Hair Care Combo (Neem Powder + Amla Powder)", cat: "combo", img: "combo-neem-amla.jpg",
+      badge: "Save Rs 80",
+      tagline: "Neem Powder and Amla Powder together at a special price.",
+      desc: "Buy 2 and save more. Get Neem Powder and Amla Powder together for Rs 248. Original combined MRP Rs 328, you save Rs 80.",
+      benefits: ["2 products in one combo", "Skin and hair care", "Save Rs 80"],
+      use: ["Mix a spoonful of powder with rose water, plain water or curd into a smooth paste.", "Apply evenly, leave for a few minutes, then rinse with water.", "Do a small patch test first, as with any new product."],
+      ingredients: "Neem leaves powder and Amla (Indian gooseberry) powder.",
+      variants: [{ id: "combo", label: "Combo of 2", price: 248, mrp: 328 }]
     },
     {
       id: "white-phenyl", name: "White Phenyl 4.5L", cat: "home", img: "white-phenyl.jpg",

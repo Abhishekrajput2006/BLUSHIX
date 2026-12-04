@@ -80,7 +80,9 @@
     e.preventDefault();
     const v=n=>f.elements[n].value.trim();
     const msg=`Hello BLUSHIX,%0AName: ${encodeURIComponent(v('name'))}%0APhone: ${encodeURIComponent(v('phone'))}%0AInterested in: ${encodeURIComponent(v('item'))}%0A${encodeURIComponent(v('msg'))}`;
-    open('https://wa.me/917906630181?text='+msg,'_blank');
+    const url=window.BLX_WA&&window.BLX_WA(msg);
+    if(!url){location.href='login.html?next=contact.html';return}
+    open(url,'_blank');
   });
 
   const y=$('#yr'); if(y)y.textContent=new Date().getFullYear();
