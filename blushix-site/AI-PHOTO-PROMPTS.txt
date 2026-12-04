@@ -1,0 +1,8 @@
+Gemini / image-AI prompts for extra BLUSHIX lifestyle photos
+(save results into assets/img/ and use them in index.html / about.html)
+
+1. Hero lifestyle: "Soft rose-gold and blush pink beauty flat lay, herbal face mask bowl with Multani Mitti clay, fresh rose petals, neem leaves, marble surface, natural window light, premium skincare photography, 4:5"
+2. Ingredient story: "Wooden bowls of Indian herbal powders: neem, amla, reetha, shikakai, with fresh herbs around, warm morning light, clean cream background, high-end product photography, no text, no logos"
+3. Hair care: "Woman with long healthy dark hair, soft smile, blush pink background, natural light, beauty editorial, no text"
+4. Skin ritual: "Close-up of hands applying a pink clay face mask, rose petals nearby, soft pastel studio light, spa feeling, no text"
+5. Gift box: "Blush pink gift box with rose-gold foil logo, dropper serum bottle and eucalyptus leaves on marble, soft shadows, premium cosmetic photography"
