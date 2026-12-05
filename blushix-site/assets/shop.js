@@ -101,7 +101,7 @@
     const b = e.target.closest("[data-add]"); if (!b) return;
     const p = prod(b.dataset.add);
     if (p.variants.length > 1) { location.href = "product.html#" + p.id; return; }
-    Cart.add(p.id, p.variants[0].id, 1); toast(p.name + " added to cart", { href: "cart.html", text: "View cart" });
+    Cart.add(p.id, p.variants[0].id, 1); toast(p.name + " added to cart");
   });
   // Home-page combo "Buy Now" buttons add the selected combo and go straight to checkout.
   document.addEventListener("click", e => {
@@ -153,7 +153,7 @@
     if (!p) { root.innerHTML = '<div class="empty"><h2>Product not found</h2><p>This product link is not valid.</p><a class="btn btn-primary" href="shop.html">Browse all products</a></div>'; return; }
     document.title = p.name + " | BLUSHIX";
     let vi = 0, qty = 1, thumb = 0;
-    const imgs = [p.img].concat(p.img2 ? [p.img2] : []);
+    const imgs = [p.img].concat(p.img2 ? [p.img2] : []).concat(p.img3 ? [p.img3] : []);
     const st = Reviews.stat(p.id);
 
     root.innerHTML =
@@ -165,13 +165,13 @@
       (p.variants.length > 1 ? '<div class="opt"><span class="opt-l">Pack size</span><div class="pills" id="pvars"></div></div>' : '<div class="opt"><span class="opt-l">Pack</span><div class="pills"><span class="pill on">' + esc(p.variants[0].label) + "</span></div></div>") +
       '<div class="opt"><span class="opt-l">Quantity</span><div class="qty" id="pqty"><button type="button" data-d="-1" aria-label="Decrease">&minus;</button><output id="qv">1</output><button type="button" data-d="1" aria-label="Increase">+</button></div></div>' +
       '<div class="pd-cta"><button class="btn btn-primary" id="padd" type="button">Add to cart</button><button class="btn btn-gold" id="pbuy" type="button">Buy now</button></div>' +
-      '<ul class="assure"><li>FSSAI registered</li><li>Made by Singhal Enterprises</li><li>Secure UPI payment</li><li>' + esc(C.deliveryText) + "</li></ul>" +
+      '<ul class="assure"><li>FSSAI registered</li><li>Secure UPI payment</li><li>' + esc(C.deliveryText) + "</li></ul>" +
       '<div class="pd-contact"><h3>Need help with this product?</h3><p>Call, email or WhatsApp us for orders and bulk pricing.</p><ul><li><a href="login.html" data-tel><small>Phone</small><span data-c="phone">Login to view</span></a></li><li><a href="login.html" data-mail><small>Email</small><span data-c="email">Login to view</span></a></li><li><a class="btn btn-wa" href="login.html" data-wa="Hello%20BLUSHIX%2C%20I%20want%20to%20know%20more%20about%20' + encodeURIComponent(p.name) + '.">WhatsApp us</a></li></ul><p class="pd-lock" data-lock>Login to view our phone number and email.</p></div>' +
       '<ul class="chips pd-chips">' + p.benefits.map(b => "<span>" + esc(b) + "</span>").join("") + "</ul></div></div>" +
       '<div class="tabs2" role="tablist"><button class="t2 on" data-t="t-desc" role="tab" type="button">Description</button><button class="t2" data-t="t-use" role="tab" type="button">How to use</button><button class="t2" data-t="t-det" role="tab" type="button">Details</button><button class="t2" id="reviews-tab" data-t="t-rev" role="tab" type="button">Reviews (<span id="rcount">' + st.n + "</span>)</button></div>" +
       '<div class="tp on" id="t-desc"><p>' + esc(p.desc) + "</p></div>" +
       '<div class="tp" id="t-use"><ol class="uselist">' + p.use.map(u => "<li>" + esc(u) + "</li>").join("") + "</ol></div>" +
-      '<div class="tp" id="t-det"><dl class="det"><div><dt>Brand</dt><dd>BLUSHIX</dd></div><div><dt>Category</dt><dd>' + esc(cat(p.cat).name) + "</dd></div><div><dt>Ingredients</dt><dd>" + esc(p.ingredients) + "</dd></div><div><dt>Packs available</dt><dd>" + p.variants.map(v => esc(v.label)).join(", ") + "</dd></div><div><dt>Manufactured and packed by</dt><dd>Singhal Enterprises, FSSAI registered</dd></div></dl></div>" +
+      '<div class="tp" id="t-det"><dl class="det"><div><dt>Brand</dt><dd>BLUSHIX</dd></div><div><dt>Category</dt><dd>' + esc(cat(p.cat).name) + "</dd></div><div><dt>Ingredients</dt><dd>" + esc(p.ingredients) + "</dd></div><div><dt>Packs available</dt><dd>" + p.variants.map(v => esc(v.label)).join(", ") + "</dd></div></dl></div>" +
       '<div class="tp" id="t-rev"><div id="revbox"></div></div>' +
       '<section class="rel"><h2>You may also like</h2><div class="pgrid" id="rel"></div></section>';
 
@@ -193,7 +193,7 @@
       const tb = e.target.closest(".t2"); if (tb) { $$(".t2").forEach(x => x.classList.toggle("on", x === tb)); $$(".tp").forEach(x => x.classList.toggle("on", x.id === tb.dataset.t)); }
     });
     $("#rlink").addEventListener("click", e => { e.preventDefault(); $("#reviews-tab").click(); $("#reviews-tab").scrollIntoView({ behavior: "smooth", block: "start" }); });
-    $("#padd").addEventListener("click", () => { Cart.add(p.id, v().id, qty); toast(qty + " x " + p.name + " added to cart", { href: "cart.html", text: "View cart" }); });
+    $("#padd").addEventListener("click", () => { Cart.add(p.id, v().id, qty); toast(qty + " x " + p.name + " added to cart"); });
     $("#pbuy").addEventListener("click", () => { Cart.add(p.id, v().id, qty); location.href = "checkout.html"; });
     paint();
     if (window.BLX_REFRESH) window.BLX_REFRESH();

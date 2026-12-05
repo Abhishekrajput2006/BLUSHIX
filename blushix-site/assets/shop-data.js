@@ -80,22 +80,22 @@ window.BLUSHIX = {
       variants: [{ id: "100g", label: "100g", price: 149, mrp: 179 }, { id: "250g", label: "250g", price: 299, mrp: 369 }]
     },
     {
-      id: "pureclear-face-wash", name: "PureClear Face Wash", cat: "facewash", img: "pureclear-face-wash.jpg",
+      id: "pureclear-face-wash", name: "PureClear Face Wash", cat: "facewash", img: "pureclear-face-wash.jpg", img2: "pureclear-real-front.jpg",
       tagline: "Niacinamide face wash for deep, everyday cleansing.",
       desc: "Everyday freshness with niacinamide. PureClear is made for deep cleansing so your face feels clean and fresh after every wash.",
       benefits: ["Deep cleansing", "With niacinamide", "Everyday use"],
       use: ["Wet your face with water.", "Take a small amount and massage gently in circles.", "Rinse well and pat dry.", "Use once or twice a day. Avoid contact with eyes."],
-      ingredients: "Contains niacinamide. See pack for the full ingredient list.",
-      variants: [{ id: "std", label: "Standard pack", price: 199, mrp: 249 }]
+      ingredients: "Aqua, Glycerin, Propylene Glycol, Niacinamide, Myristic Acid, Lauric Acid, Palmitic Acid, Potassium Hydroxide, Phenoxyethanol, Sorbic Acid, Glyceryl Stearate, Mica, PEG-150, Parfum, Polyquaternium-7, Salicylic Acid, Tocopherol, Orange Beads.",
+      variants: [{ id: "100ml", label: "100 ml", price: 199, mrp: 249 }]
     },
     {
-      id: "glowshield-face-wash", name: "GlowShield Face Wash", cat: "facewash", img: "glowshield-face-wash.jpg",
+      id: "glowshield-face-wash", name: "GlowShield Face Wash", cat: "facewash", img: "glowshield-face-wash.jpg", img2: "glowshield-real-front.jpg",
       tagline: "Niacinamide face wash for a brighter, fresher look.",
       desc: "Everyday freshness with niacinamide. GlowShield is made for a brighter looking, refreshed face every day.",
       benefits: ["Brighter look", "With niacinamide", "Everyday use"],
       use: ["Wet your face with water.", "Take a small amount and massage gently in circles.", "Rinse well and pat dry.", "Use once or twice a day. Avoid contact with eyes."],
-      ingredients: "Contains niacinamide. See pack for the full ingredient list.",
-      variants: [{ id: "std", label: "Standard pack", price: 229, mrp: 279 }]
+      ingredients: "Aqua, Niacinamide, Allantoin, Glycerin, Propanediol, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Decyl Glucoside, Cocamidopropyl Betaine, Cocamide DEA, Disodium Laureth Sulfosuccinate, CI 16255, Polyquaternium-7, Fragrance, Panthenol, Kojic Acid, Aloe Barbadensis Leaf Juice, Carbomer.",
+      variants: [{ id: "100ml", label: "100 ml", price: 229, mrp: 279 }]
     },
     {
       id: "combo-1", name: "Combo 1 (100g Natural Care Kit)", cat: "combo", img: "combo-offers.jpg",
@@ -145,6 +145,60 @@ window.BLUSHIX = {
       use: ["Add a small quantity of phenyl to a bucket of water.", "Mop the floor as usual.", "Keep out of reach of children. Not for consumption."],
       ingredients: "See pack for details.",
       variants: [{ id: "4.5l", label: "4.5 litre", price: 349, mrp: 429 }]
+    },
+    {
+      id: "liquid-detergent", name: "Liquid Detergent 4.5L", cat: "home", img: "liquid-detergent.jpg",
+      tagline: "Powerful cleaning for brighter clothes.",
+      desc: "Liquid detergent that removes tough stains, leaves a long lasting fragrance and stays gentle on clothes and fabric, in a value 4.5 litre pack.",
+      benefits: ["Removes tough stains", "Long lasting fragrance", "Gentle on clothes"],
+      use: ["Add the recommended quantity of detergent to the wash.", "Wash as usual, by hand or in the machine.", "Rinse well. Keep out of reach of children. Not for consumption."],
+      ingredients: "See pack for details.",
+      variants: [{ id: "4.5l", label: "4.5 litre", price: 449, mrp: 549 }]
+    },
+    {
+      id: "floor-cleaner", name: "Floor Cleaner 4.5L", cat: "home", img: "floor-cleaner.jpg",
+      tagline: "Deep clean, shine and freshness for all floors.",
+      desc: "Water soluble floor cleaner for deep cleaning, shine and freshness. Suitable for tiles, marble, granite, vinyl and wood floors, in a value 4.5 litre pack.",
+      benefits: ["Deep clean and shine", "Suitable for all floors", "Water soluble"],
+      use: ["Add a small quantity of floor cleaner to a bucket of water.", "Mop the floor as usual.", "Keep out of reach of children. Not for consumption."],
+      ingredients: "See pack for details.",
+      variants: [{ id: "4.5l", label: "4.5 litre", price: 399, mrp: 499 }]
+    },
+    {
+      id: "dishwash-liquid", name: "Dishwash Liquid 4.5L (Lemon Fresh)", cat: "home", img: "dishwash-liquid.jpg", img2: "dishwash-5l-front.jpg", img3: "dishwash-5l-back.jpg",
+      tagline: "Tough on grease, gentle on hands.",
+      desc: "Lemon fresh anti-bacterial dishwash liquid powered by lemon extract. Tough on grease and gentle on hands, in a value 4.5 litre pack.",
+      benefits: ["Tough on grease", "Gentle on hands", "Lemon fresh"],
+      use: ["Take a little liquid on a sponge or scrubber.", "Scrub utensils and rinse well with water.", "Keep out of reach of children. Not for consumption."],
+      ingredients: "See pack for details.",
+      variants: [{ id: "4.5l", label: "4.5 litre", price: 349, mrp: 429 }]
+    },
+    {
+      id: "car-wash-shampoo", name: "Hyper Foam Car Wash Shampoo 4.5L", cat: "home", img: "car-wash-shampoo.jpg", img2: "carwash-45-black.jpg", img3: "carwash-45-white.jpg",
+      tagline: "pH-neutral, extreme foam, scratch-free gloss.",
+      desc: "Professional grade hyper foam pH-neutral car wash shampoo for swirl-free shine. Wax and ceramic safe. Dilution 1:200. Works with foam cannon, bucket wash and pressure washer, in a 4.5 litre pack.",
+      benefits: ["Extreme foam", "pH neutral", "Wax and ceramic safe"],
+      use: ["Dilute 1:200 with water.", "Apply with a foam cannon, bucket wash or pressure washer.", "Wash gently and rinse thoroughly with water."],
+      ingredients: "See pack for details.",
+      variants: [{ id: "4.5l", label: "4.5 litre", price: 599, mrp: 749 }]
+    },
+    {
+      id: "car-wash-shampoo-3l", name: "Hyper Foam Car Wash Shampoo 3L", cat: "home", img: "carwash-3l-black.jpg", img2: "carwash-3l-white.jpg",
+      tagline: "pH-neutral, extreme foam, scratch-free gloss.",
+      desc: "Professional grade hyper foam pH-neutral car wash shampoo for swirl-free shine. Paint safe, scratch-free wash. Dilution 1:200 (5 ml per litre), in a 3 litre pack.",
+      benefits: ["Extreme foam", "pH neutral and paint safe", "Scratch-free wash"],
+      use: ["Foam cannon: dilute 1:200 with water (5 ml per litre).", "Bucket wash: dilute 1:200 and wash with a soft microfiber mitt.", "Pressure washer: use 1:200 dilution for rich, thick foam.", "Avoid eye and skin contact. External use only."],
+      ingredients: "See pack for details.",
+      variants: [{ id: "3l", label: "3 litre", price: 449, mrp: 599 }]
+    },
+    {
+      id: "dishwash-liquid-5l", name: "Dishwash Liquid 5L (Lemon Fresh)", cat: "home", img: "dishwash-5l-front.jpg", img2: "dishwash-5l-back.jpg",
+      tagline: "Tough on grease, gentle on hands.",
+      desc: "Powerful grease cutter with fresh lemon fragrance. pH balanced, biodegradable formula with no harsh chemicals. Cleans, shines and leaves dishes fresh, in a 5 litre pack.",
+      benefits: ["Tough on grease", "Gentle on hands", "pH balanced"],
+      use: ["Add a few drops of dishwash liquid to water.", "Wash the dishes with a sponge or cloth, then rinse thoroughly with clean water.", "Keep out of reach of children. Avoid contact with eyes. External use only."],
+      ingredients: "Water, Linear Alkyl Benzene Sulfonate, Sodium Laureth Sulfate, Cocamide DEA, Cocamidopropyl Betaine, Glycerin, Sodium Chloride, Fragrance, Color, Preservative.",
+      variants: [{ id: "5l", label: "5 litre", price: 399, mrp: 499 }]
     }
   ],
 
